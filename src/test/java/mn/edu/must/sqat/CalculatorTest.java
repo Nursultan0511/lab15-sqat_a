@@ -55,4 +55,22 @@ class CalculatorTest {
                 () -> calc.divide(10, 0));
         assertEquals("0-д хуваах боломжгүй", error.getMessage());
     }
+
+    @Test
+    @DisplayName("percentOf: эерэг хувийг бодно")
+    void percentOfPositiveValue() {
+        assertEquals(12.5, calc.percentOf(25, 200));
+    }
+
+    @Test
+    @DisplayName("percentOf: сөрөг хувийг бодно")
+    void percentOfNegativeValue() {
+        assertEquals(-25.0, calc.percentOf(-1, 4));
+    }
+
+    @Test
+    @DisplayName("percentOf: хуваарь тэг бол тэг буцаана")
+    void percentOfZeroDenominator() {
+        assertEquals(0.0, calc.percentOf(50, 0));
+    }
 }
